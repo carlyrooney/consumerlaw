@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consumer Law — Year 12 Legal Studies</title>
+<style>
+  :root{
+    --ink:#4A170D;
+    --ink-2:#7A3115;
+    --paper:#FDF3E7;
+    --card:#ffffff;
+    --paper-2:#FBE7D2;
+    --brand:#D9601C;
+    --brand-2:#F2A34D;
+    --seal:#B31E23;
+    --seal-2:#E14A3A;
+    --gold:#A6650C;
+    --line:#EAD2B8;
+    --shadow:0 6px 20px rgba(74,23,13,0.08);
+    --radius:12px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:'Segoe UI', system-ui, -apple-system, sans-serif;
+    line-height:1.6;
+  }
+  a{color:var(--seal);}
+
+  /* Header */
+  .site-header{
+    background:linear-gradient(135deg, var(--seal) 0%, var(--brand) 100%);
+    color:#fff; padding:34px 20px 26px; text-align:center;
+  }
+  .site-header .eyebrow{
+    font-size:.8rem; text-transform:uppercase; letter-spacing:.14em; opacity:.85; font-weight:600;
+  }
+  .site-header h1{
+    font-size:2.4rem; margin:.25em 0 .1em; font-weight:800;
+  }
+  .site-header .sub{font-size:1rem; opacity:.92;}
+
+  /* Sticky quick nav */
+  .quicknav{
+    position:sticky; top:0; z-index:40;
+    background:#fff; border-bottom:1px solid var(--line);
+    box-shadow:0 2px 10px rgba(74,23,13,0.06);
+    overflow-x:auto; white-space:nowrap;
+  }
+  .quicknav-inner{display:flex; gap:6px; padding:10px 14px; max-width:1100px; margin:0 auto;}
+  .quicknav a{
+    display:inline-flex; align-items:center; gap:6px;
+    text-decoration:none; color:var(--ink-2); font-size:.84rem; font-weight:600;
+    padding:8px 13px; border-radius:20px; background:var(--paper-2);
+    transition:background .15s, color .15s; flex-shrink:0;
+  }
+  .quicknav a:hover{background:var(--brand); color:#fff;}
+
+  main{max-width:900px; margin:0 auto; padding:30px 18px 80px;}
+
+  /* Topic blocks */
+  .topic{margin-bottom:44px; scroll-margin-top:70px;}
+  .topic-head{
+    display:flex; align-items:center; gap:14px;
+    padding:18px 22px; border-radius:var(--radius);
+    background:var(--ink); color:#fff; margin-bottom:16px;
+  }
+  .topic-head .icon{font-size:1.8rem;}
+  .topic-head h2{margin:0; font-size:1.4rem;}
+  .topic-head p{margin:2px 0 0; font-size:.88rem; opacity:.85; font-weight:400;}
+
+  .callout{
+    display:flex; gap:10px; align-items:flex-start;
+    background:var(--paper-2); border-left:4px solid var(--brand);
+    padding:14px 18px; border-radius:8px; margin:14px 0; font-size:.92rem;
+  }
+  .callout.warn{border-left-color:var(--seal); background:#FBE3DD;}
+  .callout.update{border-left-color:var(--gold); background:#FBEDD2;}
+  .callout b{color:var(--seal);}
+
+  /* Subsections (accordion) */
+  .subsec{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    margin-bottom:10px; box-shadow:var(--shadow); overflow:hidden;
+  }
+  .subsec-head{
+    width:100%; text-align:left; background:none; border:none; cursor:pointer;
+    padding:16px 20px; font-size:1.02rem; font-weight:700; color:var(--ink);
+    display:flex; justify-content:space-between; align-items:center; font-family:inherit;
+  }
+  .subsec-head:hover{background:var(--paper-2);}
+  .subsec-head .chevron{transition:transform .2s; color:var(--brand); font-size:.85rem;}
+  .subsec.open .chevron{transform:rotate(180deg);}
+  .subsec-body{
+    max-height:0; overflow:hidden; transition:max-height .3s ease;
+    padding:0 20px;
+  }
+  .subsec.open .subsec-body{padding:0 20px 18px;}
+  .subsec-body p{margin:0 0 1em;}
+  .subsec-body ul, .subsec-body ol{margin:0 0 1em; padding-left:1.3em;}
+  .subsec-body li{margin-bottom:.4em;}
+  .subsec-body h4{margin:1.2em 0 .4em; font-size:1rem; color:var(--seal);}
+
+  /* Case cards inside subsections */
+  .case{
+    background:var(--paper-2); border-left:4px solid var(--seal);
+    border-radius:8px; padding:12px 16px; margin:12px 0;
+  }
+  .case .case-title{font-weight:700; color:var(--ink);}
+  .case .case-cite{font-size:.78rem; color:var(--ink-2); font-style:italic; display:block; margin-bottom:6px;}
+  .case p{margin:.3em 0; font-size:.92rem;}
+  .stamp-inline{
+    display:inline-block; font-size:.74rem; font-weight:700; color:#fff;
+    background:var(--seal); padding:2px 10px; border-radius:12px; margin-top:6px;
+  }
+  .stamp-inline.ok{background:var(--gold);}
+
+  /* Stat grid */
+  .statgrid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:14px; margin:16px 0;
+  }
+  .stat{
+    background:#fff; border:1px solid var(--line); border-radius:10px;
+    padding:16px 14px; text-align:center; box-shadow:var(--shadow);
+  }
+  .stat .num{font-size:1.7rem; font-weight:800; color:var(--seal);}
+  .stat .label{font-size:.78rem; color:var(--ink-2); margin-top:4px;}
+
+  /* Practice questions block */
+  .qblock{
+    background:#fff; border:2px dashed var(--brand); border-radius:var(--radius);
+    margin-top:6px;
+  }
+  .qblock .subsec-head{color:var(--seal);}
+  .qblock .qcount{
+    font-size:.74rem; background:var(--brand); color:#fff; padding:3px 9px;
+    border-radius:10px; margin-right:8px; font-weight:700;
+  }
+  .qblock ol{padding-left:1.4em;}
+  .qblock li{margin-bottom:.7em; font-size:.93rem;}
+  .qblock li b{color:var(--seal);}
+
+  footer{
+    text-align:center; padding:26px; color:var(--ink-2); font-size:.82rem;
+    border-top:1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="eyebrow">Year 12 Legal Studies</div>
+  <h1>Consumer Law</h1>
+  <div class="sub">Themes, cases and contemporary issues in the Consumers option</div>
+</header>
+
+<nav class="quicknav">
+  <div class="quicknav-inner">
+    <a href="#themes">⚖ Themes &amp; Challenges</a>
+    <a href="#nature">🛍 Nature of Consumer Law</a>
+    <a href="#redress">💰 Redress &amp; Remedies</a>
+    <a href="#credit">💳 Issue 1 — Credit</a>
+    <a href="#certification">🏷 Issue 2 — Product Certification</a>
+    <a href="#marketing">📢 Issue 3 — Marketing Innovations</a>
+    <a href="#technology">💻 Issue 4 — Technology</a>
+    <a href="#courts">🏛 Role of Courts &amp; Tribunals</a>
+    <a href="#glossary">📖 Glossary</a>
+  </div>
+</nav>
+
+<main>
+
+<section class="topic" id="themes">
+  <div class="topic-head"><span class="icon">⚖</span><div><h2>Themes &amp; Challenges</h2><p>The overarching ideas that run through every topic in Consumer Law</p></div></div>
+
+  <div class="callout">📌 These themes apply across <b>all topics</b> in this option. Always link extended responses back to at least one theme — this is what markers are trained to look for.</div>
+
+  <div class="subsec open">
+    <button class="subsec-head" onclick="toggleSub(this)">🤝 Cooperation &amp; Conflict <span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <p>Consumer law exists because buyers and sellers have unequal bargaining power. The law tries to encourage fair dealing and gives both sides a way to resolve disputes — through ADR, Community Justice Centres and NCAT mediation — before conflict escalates into costly litigation.</p>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <button class="subsec-head" onclick="toggleSub(this)">✅ Compliance &amp; Non-Compliance <span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <p>Federal and state legislation exists to make buyers and sellers <em>comply</em> with minimum standards. The ACCC and NSW Fair Trading exist specifically to catch and penalise non-compliance — see the case banks throughout this site for what non-compliance actually costs businesses.</p>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <button class="subsec-head" onclick="toggleSub(this)">🔄 Reflection of Changing Values &amp; Ethics <span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <p>Consumer protection reflects a shift from <em>caveat emptor</em> ("let the buyer beware") toward the expectation that businesses owe consumers honesty and safety. Watchdogs like the ACCC and NSW Fair Trading enforce this evolving standard.</p>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <button class="subsec-head" onclick="toggleSub(this)">🏛 The Role of Law Reform <span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <p>Consumer law has been repeatedly reformed to keep pace with new harms — from the creation of a single Australian Consumer Law framework under the <em>Competition and Consumer Act 2010</em> (Cth), to the 2021 expansion of who legally counts as a "consumer" (Category 1 threshold raised from $40,000 to $100,000).</p>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <button class="subsec-head" onclick="toggleSub(this)">⚡ Effectiveness of Legal &amp; Non-Legal Responses <span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <p>The recurring exam question: do penalties actually deter misconduct, or are they treated as a "cost of doing business"? Compare cases where penalties climbed on appeal (Nurofen $1.7m→$6m, Flight Centre $11m→$12.5m) against companies that reoffended (Coles, Dimmeys) or where regulators still granted licences despite adverse findings (Motor Finance Wizard).</p>
+    </div>
+  </div>
+
+  <div class="qblock">
+    <button class="subsec-head" onclick="toggleSub(this)"><span><span class="qcount">3 Qs</span>📝 Practice Questions — Themes &amp; Challenges</span><span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <ol>
+        <li><b>Explain</b> how the theme of "effectiveness of legal and non-legal responses" applies to at least two cases studied in this topic.</li>
+        <li><b>Discuss</b> how the 2021 change to the definition of "consumer" illustrates the theme of law reform.</li>
+        <li><b>Evaluate</b> the extent to which legal and non-legal responses have achieved justice for consumers across the issues studied.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="nature">
+  <div class="topic-head"><span class="icon">🛍</span><div><h2>The Nature of Consumer Law</h2><p>Why consumer law exists, who counts as a "consumer," and the contract principles behind every transaction</p></div></div>
+
+  <div class="subsec open">
+    <button class="subsec-head" onclick="toggleSub(this)">From Caveat Emptor to Statutory Protection <span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <p><em>Caveat emptor</em> — "let the buyer beware" — governed consumer transactions through the 18th and 19th centuries, workable while buyers could inspect goods before purchase and prices reflected visible quality.</p>
+      <p>Industrialisation broke that model: goods could no longer be inspected before purchase, advertising persuaded buyers sight-unseen, packaging hid defects, and large, global businesses meant consumers could rarely negotiate or complain effectively — so government regulation became the cornerstone of consumer protection.</p>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <button class="subsec-head" onclick="toggleSub(this)">Defining a "Consumer" <span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <p>Under the (now repealed) <em>Trade Practices Act 1974</em> (Cth), a consumer was a person who bought goods for personal, domestic or household use up to a value threshold. Under the <em>Fair Trading Act 1987</em> (NSW) s5, a consumer is anyone who acquires goods or services from a supplier — including land buyers, provided it isn't for a commercial or industrial purpose.</p>
+      <div class="callout update">⚡ <b>Law reform in action</b> — the <em>Treasury Laws Amendment (Acquisitions as Consumer) Regulations 2020</em> (Cth) raised the Category 1 price cap for who counts as a "consumer" under the ACL from $40,000 to <b>$100,000</b>, effective 1 July 2021 — extending consumer guarantees to far more transactions. Suppliers can't contract out of these guarantees (ACL s64), though liability can be limited under s64A unless goods are ordinarily bought for personal or household use.</div>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <button class="subsec-head" onclick="toggleSub(this)">Objectives of Consumer Law <span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <ul>
+        <li>Establishing standards of acceptable conduct for sellers and buyers</li>
+        <li>Implying terms into contracts to safeguard consumers</li>
+        <li>Informing consumers of their rights</li>
+        <li>Encouraging alternative dispute resolution</li>
+        <li>Providing effective remedies where agreements are breached</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <button class="subsec-head" onclick="toggleSub(this)">Contract Law Fundamentals <span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <h4>Elements of a valid contract</h4>
+      <ul>
+        <li><b>Intention</b> to create legal relations</li>
+        <li><b>Offer and acceptance</b> — acceptance must be communicated, complete and unqualified</li>
+        <li><b>Consideration</b> — something of value exchanged by both parties</li>
+        <li><b>Legal capacity</b> — generally 18+ and able to understand the agreement</li>
+        <li><b>Genuine consent</b> — free from mistake, misrepresentation, duress or undue influence</li>
+        <li><b>Legality of object</b> — courts won't enforce illegal or public-policy-breaching contracts</li>
+      </ul>
+      <h4>Conditions vs warranties</h4>
+      <p><b>Conditions</b> are fundamental terms — breach lets the aggrieved party rescind the contract and sue for damages. <b>Warranties</b> are less central terms — breach only allows a claim for damages, not cancellation.</p>
+      <h4>Exclusion clauses</h4>
+      <p>Only enforceable if the consumer's attention was drawn to the clause before or at the time the contract was formed — a clause discovered afterwards has no effect.</p>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <button class="subsec-head" onclick="toggleSub(this)">Key Cases — Implied Terms <span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <div class="case">
+        <span class="case-title">Priest v Last</span><span class="case-cite">[1903] 2 KB 148</span>
+        <p>A hot-water bottle burst after five days' use. Held not of <b>merchantable quality</b> — goods must cope with normal, expected usage.</p>
+      </div>
+      <div class="case">
+        <span class="case-title">Grant v Australian Knitting Mills Ltd</span><span class="case-cite">[1936] AC 85; (1935) 54 CLR 49</span>
+        <p>Underwear caused a severe rash. Court found an implied term that clothing be free of harmful chemicals and <b>fit for purpose</b> — buyers needn't specify obvious uses.</p>
+      </div>
+      <div class="case">
+        <span class="case-title">Thornton v Shoe Lane Parking Ltd</span><span class="case-cite">[1971] 2 QB 163</span>
+        <p>A car park exclusion clause was only discovered after entry. Held: an exclusion clause not brought to the consumer's attention <em>before</em> the contract forms is not binding.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="qblock">
+    <button class="subsec-head" onclick="toggleSub(this)"><span><span class="qcount">5 Qs</span>📝 Practice Questions</span><span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <ol>
+        <li><b>Explain</b> why caveat emptor became unworkable following industrialisation.</li>
+        <li><b>Outline</b> how the definition of "consumer" changed as a result of the 2020 Treasury Regulations.</li>
+        <li><b>Distinguish</b> between a condition and a warranty in a consumer contract, using an example of each.</li>
+        <li><b>Explain</b> the significance of Priest v Last and Grant v Australian Knitting Mills to the concept of implied terms.</li>
+        <li><b>Discuss</b> what Thornton v Shoe Lane Parking establishes about the enforceability of exclusion clauses.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="redress">
+  <div class="topic-head"><span class="icon">💰</span><div><h2>Consumer Redress &amp; Remedies</h2><p>Every avenue a consumer has, from a polite complaint to a Federal Court injunction</p></div></div>
+
+  <div class="subsec open">
+    <button class="subsec-head" onclick="toggleSub(this)">Self-Help &amp; Complaints <span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <p><b>Self-help</b> is the first and most resource-efficient step — taking a complaint directly to the retailer or supplier. Most will repair, replace or refund, both from statutory obligation and to preserve customer loyalty. The ACCC also supports awareness through Scamwatch, Recalls Australia and its Shopper app.</p>
+      <p>If a complaint to the supplier fails, the <em>Competition and Consumer Act 2010</em> (Cth) allows claims directly against the <b>manufacturer</b>.</p>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <button class="subsec-head" onclick="toggleSub(this)">Government Organisations <span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <ul>
+        <li><b>NSW Fair Trading</b> — advice, mediation, licensing of tradespeople, investigation and prosecution</li>
+        <li><b>NSW Ombudsman &amp; Legal Aid NSW</b> — complaints about agencies; advice and representation for those who can't afford private lawyers</li>
+        <li><b>ASIC</b> — regulates consumer credit and financial services under the National Credit Code</li>
+        <li><b>ACCC</b> — enforces the Australian Consumer Law nationally</li>
+        <li><b>Treasury / CCAAC / Consumer Affairs Forum (CAF)</b> — coordinate consumer policy across all Australian jurisdictions</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <button class="subsec-head" onclick="toggleSub(this)">Industry &amp; Non-Government Responses <span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <p>Industry dispute resolution, corporate compliance programs and industry ombudsman schemes give consumers a free avenue that doesn't require litigation.</p>
+      <ul>
+        <li><b>CHOICE</b> — researches product quality and runs the "Shonky Awards"</li>
+        <li><b>Consumers' Health Forum of Australia</b> — peak body for health care consumers</li>
+        <li><b>Consumers' Federation of Australia</b> — peak body for consumer groups nationally</li>
+        <li><b>Financial Rights Legal Centre / Redfern Legal Centre</b> — financial services issues for disadvantaged consumers</li>
+      </ul>
+      <p>The <b>media</b> informs the public of their rights, exposes unfair practices, and pressures businesses to change conduct.</p>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <button class="subsec-head" onclick="toggleSub(this)">Tribunals &amp; Courts <span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <div class="case">
+        <span class="case-title">NSW Civil and Administrative Tribunal (NCAT)</span><span class="case-cite">Civil and Administrative Tribunal Act 2013 (NSW)</span>
+        <p>A "super tribunal" replacing 22 earlier bodies. Its Consumer and Commercial Division resolves disputes about vehicles, home building and retail leases — no legal representation needed. Can order refunds, repairs, replacements or relief up to <b>$100,000</b>.</p>
+        <p><em>Baxter v Telgate Pty Ltd</em> [2017] NSWCATAP 17 — NCAT dismissed a full-refund claim for furniture, finding the fault could be fixed with minor repairs, not a major failure under the ACL.</p>
+      </div>
+      <p><b>Federal Circuit Court</b> — hears claims under s46, Part IVB and Schedule 2 (ACL) of the <em>Competition and Consumer Act 2010</em> (Cth); can award damages up to $750,000.</p>
+      <p><b>Federal Court</b> — hears the largest ACL cases (mergers, market power, false advertising). Costly, so aggrieved consumers increasingly join <b>class actions</b>.</p>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <button class="subsec-head" onclick="toggleSub(this)">Remedies &amp; Dispute Resolution <span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <ul>
+        <li><b>Damages</b> — monetary compensation for loss</li>
+        <li><b>Rescission &amp; modification</b> — sets aside the contract, restoring pre-contract position</li>
+        <li><b>Special order</b> — e.g. an order to repair defective goods</li>
+        <li><b>Injunction</b> — an order forbidding or compelling a particular act</li>
+        <li><b>Specific performance</b> — an order requiring a party to perform their obligations</li>
+      </ul>
+      <p><b>Mediation</b> — a neutral third party helps both sides reach their own agreement. <b>Conciliation</b> — the third party actively facilitates communication toward resolution. Community Justice Centres (under the <em>Community Justice Centres Act 1983</em> (NSW)) provide this before litigation proceeds.</p>
+      <div class="callout">📌 <b>Societal benefits of consumer redress</b> — social equality, product safety, reinforced ethical business conduct, greater consumer choice, and flow-on effects for international cooperation in a globalised marketplace.</div>
+    </div>
+  </div>
+
+  <div class="qblock">
+    <button class="subsec-head" onclick="toggleSub(this)"><span><span class="qcount">5 Qs</span>📝 Practice Questions</span><span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <ol>
+        <li><b>Outline</b> why self-help is generally the first step recommended to consumers seeking redress.</li>
+        <li><b>Explain</b> the jurisdiction and powers of NCAT in resolving consumer disputes.</li>
+        <li><b>Discuss</b> the significance of Baxter v Telgate Pty Ltd to the concept of "major failure" under the ACL.</li>
+        <li><b>Distinguish</b> between mediation and conciliation as forms of alternative dispute resolution.</li>
+        <li><b>Evaluate</b> the effectiveness of government and non-government organisations in achieving redress for consumers.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="credit">
+  <div class="topic-head"><span class="icon">💳</span><div><h2>Issue 1 — Credit</h2><p>Buy now, pay later — and the regulation built to stop that promise being exploited</p></div></div>
+
+  <div class="subsec open">
+    <button class="subsec-head" onclick="toggleSub(this)">Background <span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <p>Credit is the purchase of goods or services in advance of future payment, usually with interest. Offers like "12 months interest free" can mask how expensive a loan becomes once the promotional period ends.</p>
+      <p><b>Advantages:</b> immediate use of goods, manageable repayments, building a credit rating. <b>Issues:</b> unfair contract terms, inadequate complaint-handling, delays, and a redress process complex enough that only the most persistent consumers see it through.</p>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <button class="subsec-head" onclick="toggleSub(this)">Legal Response — the National Credit Code <span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <p>In 2008 COAG agreed to transfer consumer credit regulation from the states to the Commonwealth, producing the Australian Consumer Law, amendments to the <em>ASIC Act 2001</em> (Cth), the <em>National Consumer Credit Protection Act 2009</em> (Cth) and its schedule, the <b>National Credit Code</b>.</p>
+      <p>This created a robust licensing regime, rigorous entry conditions for a credit licence, and mandatory <b>responsible lending</b> standards. Enforcement includes criminal penalties (up to 2 years' imprisonment), civil penalties (up to $220,000 individuals / $1.1m corporations), infringement notices, and compensation orders.</p>
+      <div class="callout">⚡ It remains untested how courts will treat criminal prosecution of large multinationals and banks, and whether penalties are large enough to deter conduct that's still highly profitable.</div>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <button class="subsec-head" onclick="toggleSub(this)">Case Bank <span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <div class="statgrid">
+        <div class="stat"><div class="num">$18.975m</div><div class="label">ASIC v Cash Store penalty</div></div>
+        <div class="stat"><div class="num">$1.5m</div><div class="label">Repaid — NT Harvey Norman/Latitude</div></div>
+        <div class="stat"><div class="num">$28m</div><div class="label">Refunded — ASIC Report 785 (2024)</div></div>
+      </div>
+      <div class="case">
+        <span class="case-title">Motor Finance Wizard (DGTV1 Pty Ltd)</span><span class="case-cite">VCAT, 2011</span>
+        <p>Found to have "seriously flawed," unjust and unconscionable leasing conduct, marketed at vulnerable, low-income consumers. Controversially, ASIC still granted it a credit licence months later.</p>
+      </div>
+      <div class="case">
+        <span class="case-title">ASIC v The Cash Store Pty Ltd &amp; Assistive Finance Australia</span><span class="case-cite">Federal Court, 2015</span>
+        <p>Of 281 sampled payday-loan contracts, only 24 showed proper affordability assessment. 180,000+ consumer credit insurance policies sold mostly to vulnerable Centrelink recipients.</p>
+        <span class="stamp-inline">$18.975m — record penalty</span>
+      </div>
+      <div class="case">
+        <span class="case-title">RBA / ACCC credit card surcharge reforms</span><span class="case-cite">Payment Surcharges Act 2016</span>
+        <p>Capped merchant surcharges to the actual cost of accepting a card, ending flat surcharges regardless of processing cost.</p>
+      </div>
+      <div class="case">
+        <span class="case-title">NT Harvey Norman / Latitude Financial</span><span class="case-cite">2019</span>
+        <p>A salesman falsified information to sign up Indigenous customers with little income or English for store credit cards worth thousands, for purchases under $1,000.</p>
+        <span class="stamp-inline ok">$1.5m repaid</span>
+      </div>
+      <div class="case">
+        <span class="case-title">ASIC Report 785 — bank fees</span><span class="case-cite">2024</span>
+        <p>ANZ, Bendigo &amp; Adelaide Bank, CBA and Westpac kept 2 million+ low-income Australians in high-fee accounts; 200,000+ customers migrated to low-fee accounts.</p>
+        <span class="stamp-inline ok">$28m refunded</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="qblock">
+    <button class="subsec-head" onclick="toggleSub(this)"><span><span class="qcount">4 Qs</span>📝 Practice Questions</span><span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <ol>
+        <li><b>Explain</b> the 2008 COAG decision and its impact on credit regulation in Australia.</li>
+        <li><b>Discuss</b> the significance of ASIC granting Motor Finance Wizard a licence despite an adverse VCAT finding.</li>
+        <li><b>Account for</b> why ASIC v Cash Store is described as a "landmark" responsible lending case.</li>
+        <li><b>Evaluate</b> the effectiveness of the National Credit Code in protecting vulnerable consumers, using case examples.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="certification">
+  <div class="topic-head"><span class="icon">🏷</span><div><h2>Issue 2 — Product Certification</h2><p>Documented assurance goods have passed safety testing — and what happens when it's ignored</p></div></div>
+
+  <div class="subsec open">
+    <button class="subsec-head" onclick="toggleSub(this)">Background <span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <p>Product certification provides documented assurance that goods or services have passed performance and quality tests before marketing. Common marks include <b>Intertek</b>, <b>CE</b>, <b>British Standards</b>, <b>Japanese Industrial Standards (JIS)</b> and Australia's <b>"Five Ticks"</b> Standards Mark. The higher the risk of injury, the more rigorous the certification demands.</p>
+      <p>Mandatory standards are given legal force through the ACL and state/territory Fair Trading statutes, overseen by Treasury and enforced by the ACCC and state fair trading bodies.</p>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <button class="subsec-head" onclick="toggleSub(this)">Case Bank <span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <div class="statgrid">
+        <div class="stat"><div class="num">$4.6m</div><div class="label">Thermomix penalty</div></div>
+        <div class="stat"><div class="num">$744,175</div><div class="label">Trampoline case damages</div></div>
+        <div class="stat"><div class="num">1,201 days</div><div class="label">Thermomix reporting delay (vs. 48hr rule)</div></div>
+      </div>
+
+      <div class="case">
+        <span class="case-title">Dimmeys</span><span class="case-cite">Federal Court, 2011</span>
+        <p>Sold children's dressing gowns without required fire hazard labels. The <b>first civil penalty ever imposed</b> for a product safety standard breach — Dimmeys' third such breach since 1999.</p>
+        <span class="stamp-inline">$400,000</span>
+      </div>
+      <div class="case">
+        <span class="case-title">Woolworths / Big W</span><span class="case-cite">2010</span>
+        <p>Children's nightwear mislabelled "low fire danger" instead of "warning high fire danger." Recalled 35 garment lines; funded $200,000 standards research + $200,000 hospital donation.</p>
+      </div>
+      <div class="case">
+        <span class="case-title">Fortune Luck Pty Ltd (Clever Bean Kidz Wear)</span><span class="case-cite">2011</span>
+        <p>Sold toys with small parts that came loose, creating a choking hazard, across six Sydney stores.</p>
+      </div>
+      <div class="case">
+        <span class="case-title">Thermomix</span><span class="case-cite">Federal Court, 2018</span>
+        <p>Knew of a lid-lifting/scalding defect but continued supplying and promoting the TM31, delaying mandatory injury reports by up to 1,201 days instead of 48 hours, and misled consumers about refund rights.</p>
+        <span class="stamp-inline">$4.6m</span>
+      </div>
+      <div class="case">
+        <span class="case-title">Forostenko v Springfree Trampoline Australia Pty Ltd</span><span class="case-cite">Queensland Supreme Court</span>
+        <p>A plastic cleat under the netting caused a fractured foot. Warning labels existed, but none addressed this specific defect — liable under s138 ACL.</p>
+        <span class="stamp-inline">$744,175 damages</span>
+      </div>
+      <div class="case">
+        <span class="case-title">Faulty USB phone charger — death of Sheryl Aldeguer</span><span class="case-cite">NSW, 2014</span>
+        <p>A $4.95 non-compliant charger sent a fatal high-voltage pulse through her body via connected devices. NSW Fair Trading seized hundreds of non-compliant chargers from the retailer.</p>
+        <span class="stamp-inline">Fatality</span>
+      </div>
+      <div class="case">
+        <span class="case-title">Frozen berries — hepatitis A outbreak</span><span class="case-cite">2015</span>
+        <p>Nanna's and Creative Gourmet products, packed in China, linked to a national outbreak — sparking debate over country-of-origin labelling.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="qblock">
+    <button class="subsec-head" onclick="toggleSub(this)"><span><span class="qcount">4 Qs</span>📝 Practice Questions</span><span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <ol>
+        <li><b>Identify</b> why the Dimmeys case was legally significant.</li>
+        <li><b>Explain</b> the key failure in Thermomix's response to its known safety defect.</li>
+        <li><b>Discuss</b> why existing warning labels did not protect Springfree Trampoline from liability in Forostenko's case.</li>
+        <li><b>Evaluate</b> the effectiveness of Australia's product certification regime in preventing consumer harm.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="marketing">
+  <div class="topic-head"><span class="icon">📢</span><div><h2>Issue 3 — Marketing Innovations</h2><p>Phishing, spam and misleading advertising in the digital marketplace</p></div></div>
+
+  <div class="subsec open">
+    <button class="subsec-head" onclick="toggleSub(this)">Background <span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <p>Marketing innovations can be exploited for illegitimate purposes: <b>internet</b> fake storefronts, <b>overseas schemes</b> hard for Australian regulators to reach, <b>phishing</b> for personal/financial information, and <b>spam</b> (regulated under the <em>Spam Act 2003</em> (Cth)).</p>
+      <p>The ACL addresses this through s18 (misleading or deceptive conduct), s29 (false representations), s32–s35 (bait advertising, referral selling, pyramid schemes, unsolicited goods). Non-legal watchdogs include CHOICE, Scamwatch and the Australian Communications and Media Authority (ACMA).</p>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <button class="subsec-head" onclick="toggleSub(this)">Case Bank <span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <div class="statgrid">
+        <div class="stat"><div class="num">$44.7m</div><div class="label">Trivago penalty</div></div>
+        <div class="stat"><div class="num">$6m</div><div class="label">Nurofen — on appeal</div></div>
+        <div class="stat"><div class="num">$438m</div><div class="label">Phoenix Institute/CTI — record penalty</div></div>
+      </div>
+
+      <div class="case">
+        <span class="case-title">SMS Global Pty Ltd</span><span class="case-cite">Federal Court, Melbourne</span>
+        <p>Falsely claimed to be an "Australian Government Endorsed supplier." Justice Murphy found the conduct "at least to a degree, deliberately misleading."</p>
+        <span class="stamp-inline">$85,000</span>
+      </div>
+      <div class="case">
+        <span class="case-title">Yellow Pages directory scam</span><span class="case-cite">Yellow Page Marketing BV &amp; Yellow Publishing Ltd</span>
+        <p>Overseas companies sent misleading faxes/invoices implying a connection to Sensis' Yellow Pages®. The highest ACL civil penalty at the time.</p>
+        <span class="stamp-inline">$2.7m</span>
+      </div>
+      <div class="case">
+        <span class="case-title">Nurofen "Specific Pain Range"</span><span class="case-cite">ACCC v Reckitt Benckiser (No 4) [2015] FCA 1408</span>
+        <p>Marketed four identical products as if each specifically targeted a different pain type, at roughly double the price. Found "inherently misleading" — penalty increased on the ACCC's appeal.</p>
+        <span class="stamp-inline">$1.7m → $6m</span>
+      </div>
+      <div class="case">
+        <span class="case-title">Lorna Jane "Anti-Virus Activewear"</span><span class="case-cite">ACCC v Lorna Jane Pty Ltd [2021] FCA 852</span>
+        <p>Claimed spray-treated activewear could eliminate COVID-19 on contact, with no scientific evidence. The Court called it "exploitative, predatory, and potentially dangerous," directed from CEO level.</p>
+        <span class="stamp-inline">$5m + $370,000 costs</span>
+      </div>
+      <div class="case">
+        <span class="case-title">Trivago</span><span class="case-cite">ACCC v Trivago N.V. (No 2) [2022] FCA 417</span>
+        <p>"Best price" comparisons actually favoured whichever booking site paid the highest fee. 93% of ~111 million click-outs went to a "Top Deal" that wasn't the cheapest, in 57 million cases.</p>
+        <span class="stamp-inline">$44.7m</span>
+      </div>
+      <div class="case">
+        <span class="case-title">ACCC enforcement trends (2023–24)</span>
+        <p>Shift toward negotiated outcomes and infringement notices for minor breaches, while litigating serious cases: <b>Phoenix Institute/CTI</b> — a record penalty for unconscionable conduct targeting vulnerable students with fake "free" course and laptop offers.</p>
+        <span class="stamp-inline">$438m</span>
+      </div>
+      <div class="callout">⚡ 2024: the ACCC named deceptive <b>influencer marketing</b> a compliance priority — platforms and brands can be held "involved in a contravention" if they knowingly fail to act on a misleading post.</div>
+    </div>
+  </div>
+
+  <div class="qblock">
+    <button class="subsec-head" onclick="toggleSub(this)"><span><span class="qcount">4 Qs</span>📝 Practice Questions</span><span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <ol>
+        <li><b>Explain</b> why Nurofen's "Specific Pain Range" was found to be misleading.</li>
+        <li><b>Discuss</b> what made the Lorna Jane case especially serious in the Federal Court's view.</li>
+        <li><b>Describe</b> how Trivago's algorithm misled consumers about hotel prices.</li>
+        <li><b>Evaluate</b> the effectiveness of the ACL's provisions on misleading and deceptive conduct in the digital marketplace.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="technology">
+  <div class="topic-head"><span class="icon">💻</span><div><h2>Issue 4 — Technology</h2><p>Search engines, ISPs and digital platforms testing the limits of consumer law</p></div></div>
+
+  <div class="subsec open">
+    <button class="subsec-head" onclick="toggleSub(this)">Background <span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <p>Technology has transformed the consumer-seller relationship — services once delivered in person are now sold entirely online, often across borders, making domestic consumer law harder to enforce. Regulators including ACMA, ASIC, the Australian Direct Marketing Association and the Internet Industry Association share oversight, alongside ACCC powers under s155 of the (former) <em>Trade Practices Act 1974</em> and Part 20 of the <em>Telecommunications Act 1997</em> (Cth).</p>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <button class="subsec-head" onclick="toggleSub(this)">Case Bank <span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <div class="statgrid">
+        <div class="stat"><div class="num">$7m</div><div class="label">viagogo — upheld on appeal</div></div>
+        <div class="stat"><div class="num">$299.8m</div><div class="label">Total losses — 2016 scams report</div></div>
+        <div class="stat"><div class="num">23</div><div class="label">ACCC Digital Platforms recommendations</div></div>
+      </div>
+
+      <div class="case">
+        <span class="case-title">ACCC v Google Inc</span><span class="case-cite">[2012] FCAFC 49</span>
+        <p>Google's "sponsored" AdWords links directed users to a competitor's site under a misleading heading. The Full Federal Court held Google was more than a "mere conduit."</p>
+      </div>
+      <div class="case">
+        <span class="case-title">Google Inc v ACCC</span><span class="case-cite">[2013] HCA 1</span>
+        <p>On final appeal, the High Court <b>reversed</b> the above finding — Google merely published, without adopting or endorsing, the advertiser's misleading claim.</p>
+        <span class="stamp-inline ok">Google wins on appeal</span>
+      </div>
+      <div class="case">
+        <span class="case-title">Roadshow Films Pty Ltd v iiNet Ltd</span><span class="case-cite">[2012] HCA 16</span>
+        <p>34 film/TV companies argued ISP iiNet had "authorised" customers' BitTorrent copyright infringement. The High Court found iiNet had no direct technical power to prevent it.</p>
+      </div>
+      <div class="case">
+        <span class="case-title">ACCC v TPG Internet Pty Ltd (No 2)</span><span class="case-cite">[2012] FCA 629</span>
+        <p>Advertised "unlimited" broadband at $29.99/month without making clear a $30/month phone service was also required, growing its customer base from 9,000 to 107,000.</p>
+        <span class="stamp-inline">$2m + 3yr injunction</span>
+      </div>
+      <div class="case">
+        <span class="case-title">A Whistle &amp; Co (Electrodry Carpet Cleaning)</span><span class="case-cite">[2015] FCA 1447</span>
+        <p>Directed its marketing agent to post fabricated customer testimonials online, awarding "Franchisee of the Month" for the most fake reviews.</p>
+        <span class="stamp-inline">$215,000</span>
+      </div>
+      <div class="case">
+        <span class="case-title">Google — misleading location data</span><span class="case-cite">ACCC, world-first case, 2021</span>
+        <p>Told consumers "Location History" was the only setting affecting location data collection — a separate, on-by-default setting also collected it.</p>
+      </div>
+      <div class="case">
+        <span class="case-title">viagogo AG v ACCC</span><span class="case-cite">[2022] FCAFC 87</span>
+        <p>Advertised as "viagogo Official Site" despite being an unaffiliated resale marketplace, and hid booking/VAT fees (~28% of ticket price) until final checkout.</p>
+        <span class="stamp-inline">$7m upheld</span>
+      </div>
+      <div class="case">
+        <span class="case-title">ACCC Digital Platforms Inquiry</span><span class="case-cite">Final report, July 2019</span>
+        <p>23 recommendations targeting Google/Facebook's market power: a strengthened Privacy Act, digital platforms ombudsman, fake-news code, and forcing Google to let Android users choose their own default search engine and browser.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="qblock">
+    <button class="subsec-head" onclick="toggleSub(this)"><span><span class="qcount">4 Qs</span>📝 Practice Questions</span><span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <ol>
+        <li><b>Distinguish</b> between the Full Federal Court's and High Court's findings in the Google AdWords litigation.</li>
+        <li><b>Explain</b> why iiNet was not found liable for its customers' copyright infringement in Roadshow Films v iiNet.</li>
+        <li><b>Discuss</b> the significance of the ACCC's 2021 case against Google over location data.</li>
+        <li><b>Evaluate</b> the effectiveness of the ACCC's Digital Platforms Inquiry recommendations in protecting consumers.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="courts">
+  <div class="topic-head"><span class="icon">🏛</span><div><h2>Role of Courts &amp; Tribunals</h2><p>Where consumer law meets enforcement — a case bank spanning airlines, phone makers and supermarkets</p></div></div>
+
+  <div class="subsec open">
+    <button class="subsec-head" onclick="toggleSub(this)">The Forums <span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <p>See <a href="#redress">Redress &amp; Remedies</a> for full detail on NCAT, the Federal Circuit Court and the Federal Court's jurisdiction. This section focuses on how those courts and tribunals have actually ruled.</p>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <button class="subsec-head" onclick="toggleSub(this)">Case Bank — Largest Penalties <span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <div class="statgrid">
+        <div class="stat"><div class="num">$100m</div><div class="label">Qantas "ghost flights"</div></div>
+        <div class="stat"><div class="num">$14m</div><div class="label">Samsung — water resistance claims</div></div>
+        <div class="stat"><div class="num">$12.5m</div><div class="label">Flight Centre — price fixing</div></div>
+      </div>
+
+      <div class="case">
+        <span class="case-title">Qantas "ghost flights"</span><span class="case-cite">ACCC v Qantas, 2024</span>
+        <p>Advertised tickets for tens of thousands of flights already decided to be cancelled, and delayed telling ticketholders for weeks. Admitted misleading conduct spanning May 2021–August 2023.</p>
+        <span class="stamp-inline">$100m + $20m to ~86,600 customers</span>
+      </div>
+      <div class="case">
+        <span class="case-title">Flight Centre</span><span class="case-cite">Full Federal Court, 2018</span>
+        <p>Attempted to induce three international airlines into price-fixing arrangements so no airline could undercut Flight Centre's own fares.</p>
+        <span class="stamp-inline">$12.5m (up from $11m)</span>
+      </div>
+      <div class="case">
+        <span class="case-title">Mazda Australia</span><span class="case-cite">Federal Court, 2024</span>
+        <p>Refused refunds/replacements to customers with major recurring vehicle faults across 49 misleading representations. Misleading conduct upheld; unconscionable conduct not established.</p>
+        <span class="stamp-inline">$11.5m</span>
+      </div>
+      <div class="case">
+        <span class="case-title">Samsung Australia</span><span class="case-cite">2022</span>
+        <p>Advertised Galaxy phones (3.1 million units sold) as safe in pool/sea water, despite knowing the charging port could corrode and fail if charged while wet.</p>
+        <span class="stamp-inline">$14m</span>
+      </div>
+      <div class="case">
+        <span class="case-title">Coles — "Baked Today, Sold Today"</span><span class="case-cite">Federal Court, 2015</span>
+        <p>Marketed par-baked, frozen bread as freshly baked from scratch across 637 supermarkets over three years.</p>
+        <span class="stamp-inline">$2.5m</span>
+      </div>
+      <div class="case">
+        <span class="case-title">EnergyAustralia</span><span class="case-cite">Federal Court, 2014</span>
+        <p>Door-to-door sales made false and misleading representations — the fourth energy retailer penalised for the same conduct.</p>
+        <span class="stamp-inline">$1.2m + $290,000</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <button class="subsec-head" onclick="toggleSub(this)">NCAT — Lavecky v Snowtime Tours (Ski Kaos) <span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <div class="case">
+        <span class="case-title">Lavecky v Snowtime Tours t/as Ski Kaos</span><span class="case-cite">NCAT Appeal Panel, 2022</span>
+        <p>A ski trip was cancelled by COVID lockdown restrictions. NCAT found the contract was <b>frustrated</b> — an unforeseen event, no party's fault — entitling a full refund. Described as a "strong precedent" for other COVID-disrupted travellers.</p>
+        <span class="stamp-inline ok">$16,419 refunded</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <button class="subsec-head" onclick="toggleSub(this)">State-Level Enforcement (NSW Fair Trading) <span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <div class="case">
+        <span class="case-title">Unlicensed builder fraud — Anthony Robertson</span>
+        <p>Used forged documents, including a fake NSW Fair Trading letterhead, to secure building contracts worth hundreds of thousands while delivering almost no work. Convicted on 30 charges.</p>
+        <span class="stamp-inline">30 months' jail + $168,462 compensation</span>
+      </div>
+      <div class="case">
+        <span class="case-title">Tow truck licence breaches</span>
+        <p>Two Blacktown operators breached licence conditions and employed uncertified drivers — a reminder that motorists can refuse any tow truck and choose their own repairer.</p>
+        <span class="stamp-inline">$23,000 + $34,877 costs</span>
+      </div>
+      <div class="case">
+        <span class="case-title">Sportsbet — illegal gambling ads</span>
+        <p>Continued sending gambling promotions after customers withdrew consent, and posted prohibited social media ads — a second conviction that year.</p>
+        <span class="stamp-inline">$135,000</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="qblock">
+    <button class="subsec-head" onclick="toggleSub(this)"><span><span class="qcount">4 Qs</span>📝 Practice Questions</span><span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <ol>
+        <li><b>Outline</b> the combined penalty and compensation the ACCC secured against Qantas over "ghost flights."</li>
+        <li><b>Explain</b> the legal basis on which Lavecky was awarded a refund in the Ski Kaos case.</li>
+        <li><b>Distinguish</b> between the findings on misleading conduct and unconscionable conduct in the Mazda case.</li>
+        <li><b>Evaluate</b> the effectiveness of courts and tribunals in deterring corporate misconduct, using at least three cases studied.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="glossary">
+  <div class="topic-head"><span class="icon">📖</span><div><h2>Glossary</h2><p>Key terms to know before the exam</p></div></div>
+
+  <div class="subsec open">
+    <button class="subsec-head" onclick="toggleSub(this)">Foundational terms <span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <ul>
+        <li><b>Caveat emptor</b> — "let the buyer beware"; the historical principle placing the burden of checking goods on the buyer.</li>
+        <li><b>Consumer guarantee</b> — statutory rights under the ACL that goods/services will be of acceptable quality, fit for purpose, and match their description (ACL s64 — cannot be excluded by contract).</li>
+        <li><b>Merchantable quality</b> — an implied term that goods can withstand ordinary, expected use (Priest v Last).</li>
+        <li><b>Unconscionable conduct</b> — conduct so unfair it goes against good conscience, exploiting a special disadvantage.</li>
+        <li><b>Misleading or deceptive conduct</b> — conduct likely to lead a consumer into error (ACL s18).</li>
+        <li><b>Exclusion clause</b> — a contract term limiting liability, only enforceable if brought to the consumer's attention before the contract forms.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <button class="subsec-head" onclick="toggleSub(this)">Remedies &amp; process terms <span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <ul>
+        <li><b>Rescission</b> — a remedy cancelling a contract and restoring both parties to their pre-contractual position.</li>
+        <li><b>Injunction</b> — a court order forbidding or compelling a particular act.</li>
+        <li><b>Mediation</b> — an ADR process where a neutral third party helps parties reach their own agreement.</li>
+        <li><b>Conciliation</b> — an ADR process where the third party actively facilitates communication toward resolution.</li>
+        <li><b>Class action</b> — legal action brought collectively by a group with similar claims, sharing litigation costs.</li>
+        <li><b>Frustration (of contract)</b> — a doctrine ending a contract where an unforeseen event makes performance impossible through no party's fault.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <button class="subsec-head" onclick="toggleSub(this)">Regulators &amp; schemes <span class="chevron">▾</span></button>
+    <div class="subsec-body">
+      <ul>
+        <li><b>NCAT</b> — NSW Civil and Administrative Tribunal; resolves consumer disputes up to $100,000 without needing legal representation.</li>
+        <li><b>ACCC</b> — Australian Competition and Consumer Commission; the national regulator enforcing the ACL.</li>
+        <li><b>ASIC</b> — Australian Securities and Investments Commission; regulates consumer credit and financial services.</li>
+        <li><b>National Credit Code</b> — the uniform national scheme regulating consumer credit, scheduled to the National Consumer Credit Protection Act 2009 (Cth).</li>
+        <li><b>Responsible lending</b> — the legal obligation on credit providers to assess a borrower's ability to repay before lending.</li>
+        <li><b>Unfair contract terms (UCT)</b> — standard-form terms causing significant imbalance, void under 2023 ACL reforms.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Consumer Law study guide · Year 12 Legal Studies · built from class booklets &amp; ACCC/ASIC case reporting
+</footer>
+
+<script>
+function toggleSub(btn){
+  const wrapper = btn.parentElement;
+  const body = wrapper.querySelector('.subsec-body');
+  if(wrapper.classList.contains('open')){
+    body.style.maxHeight = null;
+    wrapper.classList.remove('open');
+  } else {
+    wrapper.classList.add('open');
+    body.style.maxHeight = body.scrollHeight + 'px';
+  }
+}
+
+// Expand any sections marked open by default, and keep heights correct on resize
+function refreshOpenHeights(){
+  document.querySelectorAll('.subsec.open .subsec-body').forEach(function(el){
+    el.style.maxHeight = el.scrollHeight + 'px';
+  });
+}
+document.addEventListener('DOMContentLoaded', refreshOpenHeights);
+window.addEventListener('resize', refreshOpenHeights);
+</script>
+</body>
+</html>
